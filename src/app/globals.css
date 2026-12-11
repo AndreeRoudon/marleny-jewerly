@@ -4,24 +4,18 @@
   --color-ink: #0c0908;
   --color-surface: #151010;
   --color-raised: #1d1615;
-  --color-gold: #d6ac55;
-  --color-gold-soft: #ecd49a;
+  /* Oro champán, más discreto: solo para acentos (palabra en itálica, hover). */
+  --color-gold: #c9b183;
+  --color-gold-soft: #e3d4b3;
   --color-wine: #a01828;
   --color-wine-deep: #5c0d17;
   --color-cream: #f4ebdc;
   --color-muted: #b3a797;
-  --color-line: rgb(214 172 85 / 0.22);
+  --color-line: rgb(244 235 220 / 0.12);
 
   --font-serif: var(--font-cormorant), "Times New Roman", serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;
-
-  --animate-marquee: marquee 32s linear infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
 }
 
 html {
@@ -30,9 +24,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(60rem 40rem at 70% -10%, rgb(160 24 40 / 0.16), transparent 60%),
-    var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-cream);
   font-family: var(--font-sans);
 }
@@ -43,8 +35,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-wine);
-  color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
 @utility eyebrow {
@@ -52,7 +44,17 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-muted);
+}
+
+/* Título condensado en mayúsculas (la voz de la home) */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
 }
 
 @utility container-site {
@@ -69,7 +71,325 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+}
+
+/* ---------- Intro de la home (ver components/home/IntroSplash.tsx) ---------- */
+.intro {
+  display: none;
+  --intro-scale: 1.45;
+  @media (width >= 48rem) {
+    --intro-scale: 2.4;
+  }
+}
+
+html[data-intro="pending"] .intro {
+  display: block;
+}
+
+html[data-intro="pending"] [data-header-logo] {
+  opacity: 0;
+}
+
+.intro-backdrop {
+  background:
+    radial-gradient(40rem 28rem at 50% 50%, rgb(244 235 220 / 0.05), transparent 70%),
+    var(--color-ink);
+}
+
+.intro-mark {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--intro-scale));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.intro-reveal {
+  animation: intro-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes intro-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-reveal {
+    animation-duration: 0.3s;
+    filter: none;
+  }
+}
+
+/* ---------- Home ---------- */
+.hero-title {
+  text-shadow: 0 0.04em 0.3em rgb(12 9 8 / 0.45);
+  pointer-events: none;
+}
+.hero-tag {
+  animation: tag-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-tag:nth-child(1) { animation-delay: 0.5s; }
+.hero-tag:nth-child(2) { animation-delay: 0.62s; }
+.hero-tag:nth-child(3) { animation-delay: 0.74s; }
+.hero-tag:nth-child(4) { animation-delay: 0.86s; }
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.92;
+  }
+}
+
+/* Carrusel infinito: la lista va duplicada, se desplaza la mitad */
+.rail-track {
+  animation: rail 70s linear infinite;
+}
+.rail:hover .rail-track,
+.rail:focus-within .rail-track {
+  animation-play-state: paused;
+}
+@keyframes rail {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+.gift-card {
+  transition:
+    rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+.gift-card:hover,
+.gift-card:focus-visible {
+  rotate: 0deg;
+  translate: 0 -6px;
+  border-color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tag {
     animation: none;
+  }
+  .rail {
+    overflow-x: auto;
+  }
+  .rail-track {
+    animation: none;
+  }
+}
+
+/* ---------- Tienda: tarjeta al pasar el mouse (como Tiffany) ----------
+   La tarjeta se superpone a la tile: misma imagen en el mismo sitio (el padding
+   compensa el desborde) y debajo nombre, precio y "Ver detalles". */
+.tile-card {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile-card {
+    display: block;
+    position: absolute;
+    z-index: 20;
+    top: -0.75rem;
+    left: -0.75rem;
+    right: -0.75rem;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.35s;
+  }
+  .tile:hover .tile-card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.3s ease 0.06s,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+      visibility 0s;
+  }
+  .tile:hover {
+    z-index: 30;
+  }
+  /* En escritorio el texto vive en la tarjeta: el pie queda para lectores de pantalla */
+  .tile-caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.lightbox {
+  animation: lightbox-in 0.35s ease both;
+}
+.lightbox-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tienda: panel de filtros ----------
+   Gesto tomado de la "bolsa" de Alpacha (ref. librairie-experience.com): una tinta
+   entra desde la izquierda con el borde en biais que se endereza al llegar, sobre un
+   velo que oscurece la página; el contenido entra justo después y sale antes. */
+.drawer {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-through: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+.drawer.is-open {
+  visibility: visible;
+  transition: none;
+}
+.drawer-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.is-open .drawer-veil {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: min(100%, clamp(340px, 34vw, 480px));
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(-100% - 120px));
+  transition: transform 0.5s var(--ease-through);
+}
+.drawer-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 -160px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-line);
+  transform: skewX(-6deg);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-through);
+}
+.is-open .drawer-panel,
+.is-open .drawer-panel::before {
+  transform: none;
+  transition: transform 0.62s var(--ease-out);
+}
+.drawer-step {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.is-open .drawer-step {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.22s,
+    transform 0.6s var(--ease-out) 0.22s;
+}
+.is-open .drawer-step:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.is-open .drawer-step:nth-child(3) {
+  transition-delay: 0.38s;
+}
+
+/* Variante desde la derecha (bolsa), espejo del panel de filtros */
+.drawer--right .drawer-panel {
+  left: auto;
+  right: 0;
+  width: min(100%, clamp(360px, 36vw, 520px));
+  transform: translateX(calc(100% + 120px));
+}
+.drawer--right .drawer-panel::before {
+  inset: 0 -160px 0 0;
+  border-right: 0;
+  border-left: 1px solid var(--color-line);
+  transform: skewX(6deg);
+}
+.drawer--right .drawer-step {
+  transform: translateX(32px);
+}
+.drawer--right.is-open .drawer-panel,
+.drawer--right.is-open .drawer-panel::before,
+.drawer--right.is-open .drawer-step {
+  transform: none;
+}
+
+/* Acordeón: altura animada con grid-template-rows */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion-body > div {
+  overflow: hidden;
+}
+[aria-expanded="true"] + .accordion-body {
+  grid-template-rows: 1fr;
+}
+.accordion-chevron {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel,
+  .drawer-panel::before,
+  .is-open .drawer-panel,
+  .is-open .drawer-panel::before {
+    transform: none;
+    transition: none;
+  }
+  .drawer--right .drawer-panel,
+  .drawer--right .drawer-panel::before,
+  .drawer--right .drawer-step {
+    transform: none;
+  }
+  .drawer-panel {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .is-open .drawer-panel {
+    opacity: 1;
+  }
+  .drawer-step,
+  .is-open .drawer-step,
+  .tile-card,
+  .lightbox,
+  .lightbox-img,
+  .accordion-body {
+    transform: none;
+    transition: none;
   }
 }

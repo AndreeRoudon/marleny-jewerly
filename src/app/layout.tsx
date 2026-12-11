@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Archivo, Cormorant_Garamond, Jost } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { BagDrawer } from "@/components/cart/BagDrawer";
 import { Footer } from "@/components/Footer";
+import { Reassurance } from "@/components/Reassurance";
 import { Header } from "@/components/Header";
+import { INTRO_STORAGE_KEY } from "@/components/home/introKey";
 import { locale } from "@/i18n/request";
+import { CartProvider } from "@/lib/cart";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -13,6 +17,14 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Títulos: grotesca condensada (eje de ancho), como Librairie Expérience / Alpacha.
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -46,6 +58,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const introBootScript = `try{if(location.pathname==="/"&&!sessionStorage.getItem("${INTRO_STORAGE_KEY}"))document.documentElement.dataset.intro="pending"}catch(e){}`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "JewelryStore",
@@ -73,14 +87,27 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${cormorant.variable} ${jost.variable} antialiased`}>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${cormorant.variable} ${jost.variable} ${archivo.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Activa la intro solo en la primera carga de la home en la sesión (antes del primer pintado). */}
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
-          <Header />
-          <main id="contenido" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <CartProvider>
+            <Header />
+            <main id="contenido" className="flex-1">
+              {children}
+            </main>
+            <Reassurance />
+            <Footer />
+            <BagDrawer />
+          </CartProvider>
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

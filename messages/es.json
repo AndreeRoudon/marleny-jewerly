@@ -1,10 +1,10 @@
 {
   "meta": {
     "siteName": "Marleny Joyería",
-    "homeTitle": "Marleny Joyería | Joyas de plata 950 en Arequipa",
-    "homeDescription": "Joyería en Arequipa: juegos de collar y aretes, collares y pulseras de plata 950. Visítanos en Calle Ayaviri 100 o pide por WhatsApp. Pago con Yape o efectivo.",
-    "shopTitle": "Tienda de joyas de plata 950",
-    "shopDescription": "Catálogo de Marleny Joyería: juegos de collar y aretes y collares de plata 950. Precios en soles y pedidos por WhatsApp desde Arequipa."
+    "homeTitle": "Marleny Joyería | Joyería en Arequipa",
+    "homeDescription": "Joyería en Arequipa: juegos de collar y aretes, collares y pulseras. Visítanos en Calle Ayaviri 100 o pide por WhatsApp. Pago con Yape o efectivo.",
+    "shopTitle": "Tienda de joyas",
+    "shopDescription": "Catálogo de Marleny Joyería: juegos de collar y aretes, collares y pulseras. Precios en soles y pedidos por WhatsApp desde Arequipa."
   },
   "nav": {
     "home": "Inicio",
@@ -15,42 +15,29 @@
     "closeMenu": "Cerrar menú",
     "main": "Navegación principal",
     "logoLabel": "Marleny Joyería, ir al inicio",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "bag": "Bolsa",
+    "bagOpen": "{count, plural, =0 {Abrir la bolsa, vacía} one {Abrir la bolsa, # pieza} other {Abrir la bolsa, # piezas}}"
   },
   "hero": {
-    "eyebrow": "Arequipa · Plata 950",
-    "titleLine1": "Plata que",
-    "titleAccent": "cuenta",
-    "titleLine2": "tu historia",
-    "discover": "Descubre la colección",
+    "titleLine1": "Marleny",
+    "titleLine2": "Joyería",
+    "intro": "Juegos de collar y aretes, collares y pulseras para regalar o regalarte. Elige tu joya y pídela desde Arequipa.",
     "cta": "Ver la tienda",
-    "cardTitle": "Marleny",
-    "cardText1": "Juegos de collar y aretes en plata 950, con filigrana, piedras y cristales que brillan a toda hora.",
-    "cardText2": "Elige tu favorito y pídelo por WhatsApp: te atendemos de lunes a sábado.",
-    "imageAlt": "Juego de collar y aretes Árbol de la Vida en plata 950"
-  },
-  "marquee": {
-    "items": "Plata 950 · Hecho para durar · Juegos de collar y aretes · Collares · Pulseras · Arequipa"
-  },
-  "intro": {
-    "eyebrow": "La colección",
-    "text": "Cada pieza es de plata 950 y se elige una por una. Diseños delicados para regalar, para celebrar o simplemente para ti."
-  },
-  "featured": {
-    "eyebrow": "Destacados",
-    "titleStart": "Piezas",
-    "titleAccent": "favoritas",
-    "prev": "Anterior",
-    "next": "Siguiente",
-    "region": "Productos destacados",
-    "viewAll": "Ver toda la tienda"
+    "discover": "Descubre la colección",
+    "imageAlt": "Modelo luciendo el Juego Corazón Rubí",
+    "tagsLabel": "Datos de la tienda",
+    "tagCity": "Arequipa · Calle Ayaviri 100",
+    "tagHours": "Lunes a sábado · 8 a 18 h",
+    "tagPayment": "Yape · Efectivo",
+    "tagModels": "+ de 35 modelos"
   },
   "banner": {
     "wordLeft": "Brilla",
     "wordRight": "siempre",
-    "text": "También tenemos pulseras de plata 950 en muchos modelos. Ven a verlas a la tienda.",
-    "cta": "Cómo llegar",
-    "imageAlt": "Pulseras de plata 950 en distintos modelos sobre fondo negro"
+    "text": "Más de veinte modelos de pulseras: corazones, perlas, dijes y filigrana.",
+    "cta": "Ver pulseras",
+    "imageAlt": "Doce pulseras colgadas sobre fondo negro"
   },
   "statement": {
     "line1": "Las joyas",
@@ -60,37 +47,37 @@
   "categoriesSection": {
     "eyebrow": "Categorías",
     "titleStart": "Encuentra",
-    "titleAccent": "tu joya",
-    "explore": "Explorar"
+    "titleAccent": "tu joya"
   },
   "categories": {
     "todos": "Todos",
     "juegos": "Juegos",
     "collares": "Collares",
-    "juegosLong": "Juegos de collar y aretes",
-    "collaresLong": "Collares y dijes"
+    "pulseras": "Pulseras",
+    "juegosPlural": "juegos",
+    "collaresPlural": "collares",
+    "pulserasPlural": "pulseras"
   },
   "visit": {
-    "eyebrow": "Visítanos",
-    "titleStart": "Te esperamos",
-    "titleAccent": "en Arequipa",
-    "addressLabel": "Dirección",
     "address": "Calle Ayaviri 100, Arequipa",
-    "map": "Ver en Google Maps",
-    "hoursLabel": "Horario",
     "hours": "Lunes a sábado",
     "hoursTime": "8:00 a. m. – 6:00 p. m.",
-    "paymentLabel": "Formas de pago",
-    "payment": "Yape · Efectivo",
-    "contactLabel": "Contacto",
-    "call": "Llamar al {phone}",
-    "whatsappCta": "Escríbenos por WhatsApp"
+    "payment": "Yape · Efectivo"
   },
   "product": {
-    "material": "Plata 950",
+    "imageAlt": "{name}",
+    "lifestyleAlt": "Modelo luciendo el {name}",
     "order": "Pedir por WhatsApp",
     "orderAria": "Pedir {name} por WhatsApp",
-    "imageAlt": "{name} en plata 950"
+    "breadcrumb": "Ruta de navegación",
+    "back": "Volver a la tienda",
+    "more": "Ver más {category}",
+    "text": "Escríbenos por WhatsApp para pedirla o confirmar su disponibilidad. También puedes verla en nuestra tienda.",
+    "storeTitle": "En tienda",
+    "related": "También te puede gustar",
+    "metaDescription": "{name} en Marleny Joyería, Arequipa: {price}. Pídelo por WhatsApp y paga con Yape o en efectivo.",
+    "addToBag": "Añadir a la bolsa",
+    "added": "Añadido a la bolsa"
   },
   "whatsapp": {
     "general": "Hola Marleny Joyería, quisiera más información sobre sus joyas.",
@@ -98,20 +85,32 @@
   },
   "shop": {
     "eyebrow": "Tienda",
-    "titleStart": "Joyas de",
-    "titleAccent": "plata 950",
+    "titleStart": "Nuestras",
+    "titleAccent": "joyas",
     "intro": "Elige tu pieza y pídela por WhatsApp. Pagas con Yape o en efectivo.",
-    "filterLabel": "Filtrar por categoría",
-    "sortLabel": "Ordenar",
     "sortFeatured": "Destacados",
     "sortPriceAsc": "Precio: menor a mayor",
     "sortPriceDesc": "Precio: mayor a menor",
     "sortName": "Nombre: A – Z",
-    "searchLabel": "Buscar joyas",
-    "searchPlaceholder": "Buscar: corazón, luna, cruz…",
+    "searchPlaceholder": "Buscar: corazón, perlas, cruz…",
     "count": "{count, plural, =0 {Sin resultados} one {# pieza} other {# piezas}}",
     "empty": "No encontramos joyas con esa búsqueda.",
-    "reset": "Ver todo"
+    "reset": "Ver todo",
+    "filterButton": "Filtrar y ordenar",
+    "drawerTitle": "Filtrar y ordenar",
+    "close": "Cerrar",
+    "searchTitle": "Buscar",
+    "searchLabel": "Buscar joyas",
+    "sortTitle": "Ordenar por",
+    "categoryTitle": "Categoría",
+    "budgetTitle": "Presupuesto",
+    "apply": "{count, plural, =0 {Sin resultados} one {Ver # pieza} other {Ver # piezas}}",
+    "clear": "Borrar todo",
+    "removeFilter": "Quitar filtro: {label}",
+    "activeFilters": "Filtros activos",
+    "viewProduct": "Ver detalles",
+    "gridLabel": "Catálogo de joyas",
+    "zoom": "Ampliar imagen"
   },
   "products": {
     "items": {
@@ -121,25 +120,117 @@
       "juego-corazon-rubi": "Juego Corazón Rubí",
       "juego-luna-calada": "Juego Luna Calada",
       "juego-osito-onix": "Juego Osito Ónix",
-      "juego-gatita-brillante": "Juego Gatita Brillante",
       "juego-flor-de-loto": "Juego Flor de Loto",
       "juego-flor-filigrana": "Juego Flor Filigrana",
       "collar-flor-turquesa": "Collar Flor Turquesa",
       "juego-mariposa-filigrana": "Juego Mariposa Filigrana",
       "juego-estrella-filigrana": "Juego Estrella Filigrana",
       "juego-flor-de-cerezo": "Juego Flor de Cerezo",
-      "juego-flor-de-jazmin": "Juego Flor de Jazmín",
       "collar-cruz-clasica": "Collar Cruz Clásica",
       "collar-ancla": "Collar Ancla",
       "collar-medalla": "Collar Medalla",
-      "collar-timon-marinero": "Collar Timón Marinero"
+      "collar-timon-marinero": "Collar Timón Marinero",
+      "juego-colibri": "Juego Colibrí",
+      "pulsera-corazones-entrelazados": "Pulsera Corazones Entrelazados",
+      "pulsera-cuadrifolio": "Pulsera Cuadrifolio",
+      "pulsera-trebol-filigrana": "Pulsera Trébol Filigrana",
+      "pulsera-dijes-celestiales": "Pulsera Dijes Celestiales",
+      "pulsera-piedras-de-colores": "Pulsera Piedras de Colores",
+      "pulsera-perlas-y-esferas": "Pulsera Perlas y Esferas",
+      "pulsera-cristales-facetados": "Pulsera Cristales Facetados",
+      "pulsera-nudo-celta": "Pulsera Nudo Celta",
+      "pulsera-perlas-naturales": "Pulsera Perlas Naturales",
+      "pulsera-cuentas-rojas": "Pulsera Cuentas Rojas",
+      "pulsera-rombos-y-esferas": "Pulsera Rombos y Esferas",
+      "pulsera-diamantada": "Pulsera Diamantada",
+      "pulsera-corazones-torzal": "Pulsera Corazones Torzal",
+      "pulsera-espiga-de-bolitas": "Pulsera Espiga de Bolitas",
+      "pulsera-dijes-de-la-suerte": "Pulsera Dijes de la Suerte",
+      "pulsera-espiral": "Pulsera Espiral",
+      "pulsera-san-benito": "Pulsera San Benito",
+      "pulsera-arbol-de-la-vida": "Pulsera Árbol de la Vida",
+      "pulsera-flor-de-colores": "Pulsera Flor de Colores",
+      "pulsera-doble-bolita": "Pulsera Doble Bolita",
+      "pulsera-espiral-fina": "Pulsera Espiral Fina",
+      "pulsera-bolitas-clasicas": "Pulsera Bolitas Clásicas"
     }
   },
   "footer": {
-    "tagline": "Joyas de plata 950 en Arequipa.",
+    "tagline": "Joyería en Arequipa.",
     "navTitle": "Navegación",
     "contactTitle": "Contacto",
     "hoursTitle": "Horario",
     "rights": "© {year} Marleny Joyería. Todos los derechos reservados."
+  },
+  "reassurance": {
+    "label": "Por qué comprar en Marleny Joyería",
+    "paymentTitle": "Yape o efectivo",
+    "paymentText": "Paga con Yape o en efectivo, como prefieras.",
+    "whatsappTitle": "Pedidos por WhatsApp",
+    "whatsappText": "Escríbenos para pedir o consultar un modelo.",
+    "storeTitle": "Atención en tienda",
+    "storeText": "Te asesoramos en Calle Ayaviri 100, Arequipa.",
+    "varietyTitle": "Variedad de modelos",
+    "varietyText": "Juegos de collar y aretes, collares y pulseras."
+  },
+  "budgets": {
+    "hasta-100": "Menos de S/ 100",
+    "100-130": "De S/ 100 a S/ 130",
+    "mas-130": "Más de S/ 130"
+  },
+  "gifts": {
+    "titleStart": "El arte de",
+    "titleAccent": "regalar",
+    "text": "Encuentra el detalle perfecto según tu presupuesto, o regala un juego completo de collar y aretes.",
+    "setsTitle": "Juegos completos",
+    "setsText": "Collar y aretes a juego",
+    "count": "{count, plural, one {# pieza} other {# piezas}}",
+    "region": "Ideas para regalar"
+  },
+  "lightbox": {
+    "close": "Cerrar",
+    "prev": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "zoomIn": "Haz clic para acercar",
+    "zoomOut": "Haz clic para alejar",
+    "open": "Ampliar imagen {n}"
+  },
+  "bag": {
+    "title": "Tu bolsa",
+    "close": "Cerrar la bolsa",
+    "empty": "Tu bolsa está vacía.",
+    "emptyText": "Elige tus joyas en la tienda y aparecerán aquí.",
+    "browse": "Ver la tienda",
+    "qty": "Cantidad de {name}",
+    "decrease": "Quitar una unidad de {name}",
+    "increase": "Añadir una unidad de {name}",
+    "remove": "Quitar {name} de la bolsa",
+    "removeShort": "Quitar",
+    "total": "Total",
+    "note": "Confirmamos tu pedido por WhatsApp. Pagas con Yape o en efectivo.",
+    "order": "Pedir por WhatsApp",
+    "keepShopping": "Seguir comprando",
+    "messageIntro": "Hola Marleny Joyería, quisiera pedir:",
+    "messageLine": "• {qty} × {name} ({price})",
+    "messageTotal": "Total: {total}"
+  },
+  "rail": {
+    "titleLine1": "Nuestras",
+    "titleLine2": "joyas",
+    "text": "Filigrana, perlas, cristales y dijes: una selección de la tienda que se renueva.",
+    "cta": "Ver toda la tienda",
+    "region": "Selección de joyas"
+  },
+  "howto": {
+    "titleLine1": "Así de",
+    "titleLine2": "fácil",
+    "step1Title": "Elige tu joya",
+    "step1Text": "Recorre la tienda y abre la ficha de la pieza que te guste.",
+    "step2Title": "Añádela a la bolsa",
+    "step2Text": "Junta todas las piezas que quieras en tu bolsa.",
+    "step3Title": "Confirma por WhatsApp",
+    "step3Text": "Te escribimos para confirmar. Pagas con Yape o en efectivo.",
+    "cta": "Empezar",
+    "imageAlt": "Modelo luciendo la Pulsera Dijes de la Suerte"
   }
 }

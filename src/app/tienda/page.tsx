@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ShopPage() {
   const t = await getTranslations("shop");
   return (
-    <div className="container-site pb-24 pt-12 md:pb-32 md:pt-20">
+    <div className="mx-auto w-full max-w-[120rem] px-4 pb-24 pt-12 md:px-8 md:pb-32 md:pt-20 xl:px-12">
       <p className="eyebrow">{t("eyebrow")}</p>
       <h1 className="mt-4 font-serif text-[clamp(3rem,8vw,5.5rem)] uppercase leading-none text-cream">
         {t("titleStart")} <em className="normal-case text-gold">{t("titleAccent")}</em>

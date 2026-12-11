@@ -23,3 +23,51 @@ export function ArrowRight({ className }: IconProps) {
     </svg>
   );
 }
+
+const line = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.25,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+export function WalletIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" {...line}>
+      <path d="M5 10.5h20a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10.5Z" />
+      <path d="M5 10.5 21 6a1.5 1.5 0 0 1 1.9 1.4v3.1" />
+      <path d="M27 15.5h-5a2.5 2.5 0 0 0 0 5h5" />
+      <circle cx="22.3" cy="18" r=".6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ChatIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" {...line}>
+      <path d="M16 5.5c6.1 0 11 4.3 11 9.6s-4.9 9.6-11 9.6c-1.4 0-2.7-.2-3.9-.6L6 26.5l1.7-5A9.1 9.1 0 0 1 5 15.1c0-5.3 4.9-9.6 11-9.6Z" />
+      <path d="M11.5 15h.01M16 15h.01M20.5 15h.01" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function StoreIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" {...line}>
+      <path d="M5 12.5 7 6h18l2 6.5" />
+      <path d="M5 12.5c0 1.900 1.500 3.300 3.300 3.300S11.700 14.400 11.700 12.500c0 1.900 1.500 3.300 3.300 3.300h2c1.900 0 3.300-1.400 3.300-3.300 0 1.900 1.500 3.300 3.300 3.300S27 14.400 27 12.500" />
+      <path d="M7 16v10h18V16" />
+      <path d="M13 26v-6h6v6" />
+    </svg>
+  );
+}
+
+export function GemIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" {...line}>
+      <path d="M9.5 6h13l5 6.5L16 27 4.5 12.5 9.5 6Z" />
+      <path d="M4.5 12.5h23M12.5 6 11 12.5 16 27M19.5 6l1.5 6.5L16 27" />
+    </svg>
+  );
+}

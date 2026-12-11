@@ -9,11 +9,11 @@ const YEAR = 2026;
 export async function Footer() {
   const t = await getTranslations();
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer id="visitanos" className="scroll-mt-18 border-t border-line bg-surface">
       <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo className="h-16 w-auto" />
-          <p className="mt-4 font-serif text-2xl tracking-[0.2em] text-gold-soft">MARLENY</p>
+          <p className="mt-4 font-serif text-2xl tracking-[0.2em] text-cream">MARLENY</p>
           <p className="mt-3 max-w-xs text-sm text-muted">{t("footer.tagline")}</p>
         </div>
         <div>
@@ -21,7 +21,6 @@ export async function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-cream/85">
             <li><Link className="hover:text-gold" href="/">{t("nav.home")}</Link></li>
             <li><Link className="hover:text-gold" href="/tienda">{t("nav.shop")}</Link></li>
-            <li><Link className="hover:text-gold" href="/#visitanos">{t("nav.visit")}</Link></li>
           </ul>
         </div>
         <div>
